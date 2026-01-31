@@ -1,0 +1,29 @@
+// Para ejecutar migraciones, usa el comando:
+// npx prisma migrate dev --name agregar_campo_activo
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+
+//Tabla de productos
+model Producto{
+  id Int @id @default(autoincrement())
+  nombre String @unique
+  marcar String?
+  descripcion String?
+
+  precio_compra Float @default(0)
+  precio_venta Float @default(0)
+  stock Int @default(0)
+
+  aplicacion String?
+  imagen_url String
+
+  activo Boolean @default(true)
+}
